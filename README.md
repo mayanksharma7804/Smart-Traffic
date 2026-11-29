@@ -10,7 +10,7 @@
 ![Data](https://img.shields.io/badge/map%20data-OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[**Live dashboard ↗**](https://smart-traffic-29aef.web.app/) · [Results](results/RESULTS.md) · [Design & threat model](docs/DESIGN.md)
+[**Live dashboard ↗**](https://mayanksharma7804.github.io/Smart-Traffic/web/) · [Results](results/RESULTS.md) · [Design & threat model](docs/DESIGN.md)
 
 <img src="docs/img/demo.gif" alt="GreenWave dashboard replaying an ambulance trip on GT Road: junctions turn green ahead of the ambulance, held junctions are ringed in blue, and the event log shows each decision" width="100%">
 
@@ -109,7 +109,7 @@ pytest -q                                                       # 17 tests
 python -m http.server -d web 8000                               # dashboard at http://localhost:8000
 ```
 
-Deploy the dashboard with `firebase deploy` (it serves `web/`). To regenerate the README screenshots, run `python scripts/capture_screenshots.py` while the dashboard is being served (needs Playwright and ffmpeg).
+The dashboard is a static site in `web/`. GitHub Pages serves it from this repo (the root `index.html` redirects to `web/`), and `firebase deploy` also works. To regenerate the README screenshots, run `python scripts/capture_screenshots.py` while the dashboard is being served (needs Playwright and ffmpeg).
 
 ## Repository layout
 
