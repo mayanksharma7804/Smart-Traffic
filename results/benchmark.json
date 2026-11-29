@@ -1,0 +1,373 @@
+{
+ "seeds": 300,
+ "summary": {
+  "offpeak": {
+   "none": {
+    "runs": 300,
+    "amb_time_mean_s": 371.4,
+    "amb_time_p90_s": 395,
+    "signal_delay_mean_s": 34.8,
+    "signal_delay_ci95": [
+     32.7,
+     37.1
+    ],
+    "stops_mean": 2.83,
+    "extra_delay_others_veh_h": 0.0,
+    "extra_delay_others_ci95": [
+     0.0,
+     0.0
+    ],
+    "junction_hold_s": 0.0,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   },
+   "geofence": {
+    "runs": 300,
+    "amb_time_mean_s": 339.6,
+    "amb_time_p90_s": 342,
+    "signal_delay_mean_s": 3.0,
+    "signal_delay_ci95": [
+     2.8,
+     3.2
+    ],
+    "stops_mean": 1.51,
+    "extra_delay_others_veh_h": -0.1,
+    "extra_delay_others_ci95": [
+     -0.14,
+     -0.06
+    ],
+    "junction_hold_s": 103.4,
+    "legit_requests": 182087,
+    "legit_rejected": 0
+   },
+   "greenwave": {
+    "runs": 300,
+    "amb_time_mean_s": 337.2,
+    "amb_time_p90_s": 338,
+    "signal_delay_mean_s": 0.6,
+    "signal_delay_ci95": [
+     0.6,
+     0.7
+    ],
+    "stops_mean": 0.17,
+    "extra_delay_others_veh_h": -0.25,
+    "extra_delay_others_ci95": [
+     -0.3,
+     -0.21
+    ],
+    "junction_hold_s": 273.2,
+    "legit_requests": 180161,
+    "legit_rejected": 0
+   },
+   "manual": {
+    "runs": 300,
+    "amb_time_mean_s": 337.1,
+    "amb_time_p90_s": 338,
+    "signal_delay_mean_s": 0.6,
+    "signal_delay_ci95": [
+     0.5,
+     0.6
+    ],
+    "stops_mean": 0.13,
+    "extra_delay_others_veh_h": 5.09,
+    "extra_delay_others_ci95": [
+     4.94,
+     5.25
+    ],
+    "junction_hold_s": 1066.5,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   }
+  },
+  "peak": {
+   "none": {
+    "runs": 300,
+    "amb_time_mean_s": 378.5,
+    "amb_time_p90_s": 403,
+    "signal_delay_mean_s": 42.0,
+    "signal_delay_ci95": [
+     39.8,
+     44.0
+    ],
+    "stops_mean": 3.44,
+    "extra_delay_others_veh_h": 0.0,
+    "extra_delay_others_ci95": [
+     0.0,
+     0.0
+    ],
+    "junction_hold_s": 0.0,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   },
+   "geofence": {
+    "runs": 300,
+    "amb_time_mean_s": 344.4,
+    "amb_time_p90_s": 348,
+    "signal_delay_mean_s": 7.8,
+    "signal_delay_ci95": [
+     7.4,
+     8.2
+    ],
+    "stops_mean": 2.79,
+    "extra_delay_others_veh_h": 0.56,
+    "extra_delay_others_ci95": [
+     0.44,
+     0.68
+    ],
+    "junction_hold_s": 109.4,
+    "legit_requests": 186027,
+    "legit_rejected": 0
+   },
+   "greenwave": {
+    "runs": 300,
+    "amb_time_mean_s": 339.6,
+    "amb_time_p90_s": 343,
+    "signal_delay_mean_s": 3.1,
+    "signal_delay_ci95": [
+     2.8,
+     3.4
+    ],
+    "stops_mean": 1.33,
+    "extra_delay_others_veh_h": -0.38,
+    "extra_delay_others_ci95": [
+     -0.48,
+     -0.29
+    ],
+    "junction_hold_s": 255.2,
+    "legit_requests": 181823,
+    "legit_rejected": 0
+   },
+   "manual": {
+    "runs": 300,
+    "amb_time_mean_s": 337.4,
+    "amb_time_p90_s": 338,
+    "signal_delay_mean_s": 0.8,
+    "signal_delay_ci95": [
+     0.8,
+     0.9
+    ],
+    "stops_mean": 0.4,
+    "extra_delay_others_veh_h": 13.74,
+    "extra_delay_others_ci95": [
+     13.44,
+     14.07
+    ],
+    "junction_hold_s": 1067.7,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   }
+  },
+  "heavy": {
+   "none": {
+    "runs": 300,
+    "amb_time_mean_s": 399.1,
+    "amb_time_p90_s": 439,
+    "signal_delay_mean_s": 62.5,
+    "signal_delay_ci95": [
+     59.1,
+     66.0
+    ],
+    "stops_mean": 3.82,
+    "extra_delay_others_veh_h": 0.0,
+    "extra_delay_others_ci95": [
+     0.0,
+     0.0
+    ],
+    "junction_hold_s": 0.0,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   },
+   "geofence": {
+    "runs": 300,
+    "amb_time_mean_s": 353.0,
+    "amb_time_p90_s": 360,
+    "signal_delay_mean_s": 16.5,
+    "signal_delay_ci95": [
+     15.9,
+     17.1
+    ],
+    "stops_mean": 3.8,
+    "extra_delay_others_veh_h": 6.11,
+    "extra_delay_others_ci95": [
+     5.56,
+     6.64
+    ],
+    "junction_hold_s": 120.7,
+    "legit_requests": 193722,
+    "legit_rejected": 0
+   },
+   "greenwave": {
+    "runs": 300,
+    "amb_time_mean_s": 349.2,
+    "amb_time_p90_s": 356,
+    "signal_delay_mean_s": 12.6,
+    "signal_delay_ci95": [
+     12.1,
+     13.2
+    ],
+    "stops_mean": 3.21,
+    "extra_delay_others_veh_h": 0.94,
+    "extra_delay_others_ci95": [
+     0.53,
+     1.34
+    ],
+    "junction_hold_s": 200.6,
+    "legit_requests": 189715,
+    "legit_rejected": 0
+   },
+   "manual": {
+    "runs": 300,
+    "amb_time_mean_s": 337.9,
+    "amb_time_p90_s": 339,
+    "signal_delay_mean_s": 1.3,
+    "signal_delay_ci95": [
+     1.2,
+     1.4
+    ],
+    "stops_mean": 0.81,
+    "extra_delay_others_veh_h": 13.66,
+    "extra_delay_others_ci95": [
+     13.23,
+     14.13
+    ],
+    "junction_hold_s": 1069.2,
+    "legit_requests": 0,
+    "legit_rejected": 0
+   }
+  }
+ },
+ "sensitivity": {
+  "peak, yield_frac=0.2 (traffic barely makes way)": {
+   "none": {
+    "signal_delay_mean_s": 50.2,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 15.7,
+    "extra_delay_others_veh_h": 0.27
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 5.8,
+    "extra_delay_others_veh_h": -0.54
+   }
+  },
+  "peak, yield_frac=0.8 (traffic makes way well)": {
+   "none": {
+    "signal_delay_mean_s": 35.5,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 1.5,
+    "extra_delay_others_veh_h": 0.9
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 1.1,
+    "extra_delay_others_veh_h": -0.15
+   }
+  },
+  "heavy, yield_frac=0.2": {
+   "none": {
+    "signal_delay_mean_s": 78.4,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 36.3,
+    "extra_delay_others_veh_h": 5.64
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 25.7,
+    "extra_delay_others_veh_h": 0.59
+   }
+  },
+  "heavy, queue estimate error 0%": {
+   "none": {
+    "signal_delay_mean_s": 61.0,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 16.7,
+    "extra_delay_others_veh_h": 6.37
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 12.5,
+    "extra_delay_others_veh_h": 1.01
+   }
+  },
+  "heavy, queue estimate error 50%": {
+   "none": {
+    "signal_delay_mean_s": 61.0,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 16.7,
+    "extra_delay_others_veh_h": 6.37
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 12.3,
+    "extra_delay_others_veh_h": 1.35
+   }
+  },
+  "heavy, queue estimate error 100%": {
+   "none": {
+    "signal_delay_mean_s": 61.0,
+    "extra_delay_others_veh_h": 0.0
+   },
+   "geofence": {
+    "signal_delay_mean_s": 16.7,
+    "extra_delay_others_veh_h": 6.37
+   },
+   "greenwave": {
+    "signal_delay_mean_s": 12.0,
+    "extra_delay_others_veh_h": 1.48
+   }
+  },
+  "peak, geofence radius 150 m": {
+   "geofence": {
+    "signal_delay_mean_s": 11.9,
+    "extra_delay_others_veh_h": 1.4
+   }
+  },
+  "peak, geofence radius 400 m": {
+   "geofence": {
+    "signal_delay_mean_s": 5.3,
+    "extra_delay_others_veh_h": -0.11
+   }
+  },
+  "peak, geofence radius 600 m": {
+   "geofence": {
+    "signal_delay_mean_s": 3.3,
+    "extra_delay_others_veh_h": -0.34
+   }
+  },
+  "peak, geofence radius 800 m": {
+   "geofence": {
+    "signal_delay_mean_s": 1.8,
+    "extra_delay_others_veh_h": -0.12
+   }
+  },
+  "heavy, geofence radius 150 m": {
+   "geofence": {
+    "signal_delay_mean_s": 20.5,
+    "extra_delay_others_veh_h": 8.01
+   }
+  },
+  "heavy, geofence radius 400 m": {
+   "geofence": {
+    "signal_delay_mean_s": 14.5,
+    "extra_delay_others_veh_h": 4.39
+   }
+  },
+  "heavy, geofence radius 600 m": {
+   "geofence": {
+    "signal_delay_mean_s": 12.0,
+    "extra_delay_others_veh_h": 2.22
+   }
+  },
+  "heavy, geofence radius 800 m": {
+   "geofence": {
+    "signal_delay_mean_s": 9.7,
+    "extra_delay_others_veh_h": 0.96
+   }
+  }
+ }
+}

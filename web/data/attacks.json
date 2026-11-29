@@ -1,0 +1,127 @@
+{
+ "seeds": 20,
+ "legit": {
+  "requests": 8381,
+  "accepted": 8381,
+  "acceptance_rate": 1.0,
+  "rejected_because": {}
+ },
+ "verify_latency_us": {
+  "median": 105.0,
+  "p99": 137.6
+ },
+ "attacks": {
+  "A1 forged signature": {
+   "description": "Attacker's own key, claims a real ambulance ID",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "bad_signature": 600
+   },
+   "expected": "reject"
+  },
+  "A2 unknown vehicle": {
+   "description": "Home-made device, ID not in the registry",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "unknown_vehicle": 600
+   },
+   "expected": "reject"
+  },
+  "A3 instant replay": {
+   "description": "Re-send a captured request 1-2.5 s later",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "replayed_nonce": 600
+   },
+   "expected": "reject"
+  },
+  "A4 late replay": {
+   "description": "Re-send a captured request 10 minutes later",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "stale_or_future_timestamp": 600
+   },
+   "expected": "reject"
+  },
+  "A5 tampered request": {
+   "description": "Captured request with the junction changed",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "bad_signature": 600
+   },
+   "expected": "reject"
+  },
+  "A6 revoked unit": {
+   "description": "Valid signature from a revoked (lost/stolen) unit",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "revoked_key": 600
+   },
+   "expected": "reject"
+  },
+  "A7 cloned unit, no dispatch": {
+   "description": "Cloned key used by an ambulance with no open case",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "no_active_dispatch": 600
+   },
+   "expected": "reject"
+  },
+  "A8 off-route junction": {
+   "description": "Real ambulance asks for a junction not on its route",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "junction_not_on_dispatch_route": 108,
+    "impossible_motion": 492
+   },
+   "expected": "reject"
+  },
+  "A9 cloned unit, elsewhere in the city": {
+   "description": "Cloned key used 3 km away while the real ambulance drives",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "outside_junction_range": 108,
+    "impossible_motion": 492
+   },
+   "expected": "reject"
+  },
+  "A10 wrong approach": {
+   "description": "Request from the cross street / far side of the junction",
+   "attempts": 600,
+   "accepted": 0,
+   "reasons": {
+    "not_heading_to_junction": 108,
+    "impossible_motion": 492
+   },
+   "expected": "reject"
+  },
+  "A11 flooding": {
+   "description": "50 requests in one second from one valid unit",
+   "attempts": 1000,
+   "accepted": 60,
+   "reasons": {
+    "accepted": 60,
+    "rate_limited": 940
+   },
+   "expected": "at most 3 per second"
+  },
+  "R1 cloned unit beside the real ambulance": {
+   "description": "Cloned key at the ambulance's own position (needs physical proximity)",
+   "attempts": 200,
+   "accepted": 200,
+   "reasons": {
+    "accepted": 200
+   },
+   "expected": "accept (residual risk)"
+  }
+ }
+}

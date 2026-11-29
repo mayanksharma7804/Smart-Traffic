@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenWave · Secure green corridors for ambulances</title>
+  <meta name="description" content="Queue-aware, cryptographically authenticated signal pre-emption for ambulances, simulated on a real Ghaziabad corridor." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1220'/><circle cx='16' cy='9' r='4' fill='%23334155'/><circle cx='16' cy='16' r='4' fill='%23334155'/><circle cx='16' cy='23' r='4' fill='%2322c55e'/></svg>" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>GreenWave</h1>
+        <p>Secure, queue-aware green corridors for ambulances</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="pill">Simulation on real OpenStreetMap data</span>
+      <span class="route-name">GT Road, Ghaziabad · Lal Kuan → District MMG Hospital · 4.2 km · 5 signals</span>
+    </div>
+  </header>
+
+  <section class="problem">
+    <div class="problem-text">
+      <h2>The gap</h2>
+      <p>In most Indian cities a "green corridor" still means traffic police holding every signal by hand. It needs advance notice and dozens of officers, so it is arranged for organ transport, not for the 108 ambulance stuck at a red light right now. The few automated systems switch a signal when the ambulance is within a fixed radius, and optical pre-emption elsewhere has been triggered with cheap home-made emitters. So an automated corridor has to answer two questions: <b>when</b> to switch, and <b>whether to trust</b> the vehicle asking.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Signed request</b><span>The ambulance unit signs position, speed, junction and a one-time nonce with its Ed25519 key, once a second.</span></li>
+      <li><b>Verify</b><span>The junction checks key, revocation, replay, open 108 dispatch, route, range, heading and physically possible motion. Every decision goes into a hash-chained log.</span></li>
+      <li><b>Switch on time</b><span>The green is requested when the ambulance's ETA drops below the time needed to change the signal <i>and</i> clear the queue in front of it, or the current green is extended if it would end too early.</span></li>
+    </ol>
+  </section>
+
+  <section class="console">
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="player">
+        <button id="play" class="btn" aria-label="Play">▶</button>
+        <input id="scrub" type="range" min="0" max="100" value="0" aria-label="Time" />
+        <span id="clock" class="clock">t = 0 s</span>
+        <select id="speed" aria-label="Playback speed">
+          <option value="5">5×</option>
+          <option value="10" selected>10×</option>
+          <option value="20">20×</option>
+          <option value="40">40×</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel map-panel">
+        <div id="map"></div>
+        <div class="legend">
+          <span><i class="dot g"></i>GT Road green</span>
+          <span><i class="dot r"></i>GT Road red</span>
+          <span><i class="ring"></i>held for ambulance</span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="kpis" id="kpis"></div>
+        <div class="panel">
+          <h3>Junctions <small>GT Road signal / side street signal / queue (PCU)</small></h3>
+          <div id="junctions" class="junctions"></div>
+        </div>
+        <div class="panel log-panel">
+          <h3>Event log</h3>
+          <ul id="log" class="log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Time–distance diagram <small>flat segments = ambulance waiting · dashed lines = signals</small></h3>
+      <div class="chart-box tall"><canvas id="tdChart"></canvas></div>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="section-head">
+      <h2>Benchmark</h2>
+      <div class="seg" id="demandSeg">
+        <button data-d="offpeak">Off-peak</button>
+        <button data-d="peak">Peak</button>
+        <button data-d="heavy" class="on">Heavy</button>
+      </div>
+    </div>
+    <p class="note" id="benchNote"></p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Ambulance delay at signals vs. delay added to everyone else</h3>
+        <div class="chart-box"><canvas id="paretoChart"></canvas></div>
+        <p class="caption">Each point is a mean over paired runs. Fixed-radius geofences are shown at 150–800 m; deployed systems use about 250 m.</p>
+      </div>
+      <div class="panel">
+        <h3>Results table</h3>
+        <div class="table-wrap"><table id="benchTable"></table></div>
+      </div>
+    </div>
+    <div class="panel findings">
+      <h3>What the numbers say</h3>
+      <ul id="findings"></ul>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="section-head"><h2>Security evaluation</h2></div>
+    <p class="note" id="secNote"></p>
+    <div class="panel"><div class="table-wrap"><table id="secTable"></table></div></div>
+  </section>
+
+  <footer>
+    <p>Road geometry and signal locations © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Route by OSRM. Map tiles © <a href="https://carto.com/attributions">CARTO</a>.</p>
+    <p>This is a simulation for research and portfolio purposes, not a deployed system. Traffic volumes, saturation flows and driver behaviour are modelling assumptions documented in the repository.</p>
+    <p>v2 by Mayank Sharma. Built on the 2025 Smart Traffic hackathon prototype by Shreya, Aastik, Harshit and Mayank.</p>
+  </footer>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
