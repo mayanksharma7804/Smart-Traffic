@@ -149,7 +149,7 @@ This repo started as a 2-day hackathon prototype (v1, 2025): a static dashboard 
 
 </details>
 
-The v1 code is preserved at the tag [`v1-hackathon`](https://github.com/mayanksharma7804/Smart-Traffic/tree/v1-hackathon).
+The v1 code is preserved on the branch [`v1-hackathon`](https://github.com/mayanksharma7804/Smart-Traffic/tree/v1-hackathon).
 
 ## License
 
